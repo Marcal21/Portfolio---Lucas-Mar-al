@@ -3,113 +3,531 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio profissional de Lucas Marçal — Redes de Computadores e Infraestrutura de TI.">
-  <meta name="theme-color" content="#0b1220">
-  <title>Lucas Marçal | Redes & Infraestrutura de TI</title>
+  <meta name="description" content="Portfólio de Lucas Marçal — Redes de Computadores, Infraestrutura de TI, Monitoramento NOC, Active Directory, Microsoft 365, Intune, SCCM e Windows Autopilot.">
+  <meta name="keywords" content="Redes de Computadores, Infraestrutura de TI, Zabbix, WhatsUp Gold, Active Directory, Microsoft 365, Intune, Windows Autopilot, SCCM, Windows Server, VDI, Fatec Osasco">
+  <meta name="author" content="Lucas Marçal">
+  <meta name="theme-color" content="#070e1a">
+  <title>Lucas Marçal | Redes de Computadores &amp; Infraestrutura de TI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Voltar ao início"><span class="brand-mark">LM</span><span>Lucas Marçal<span class="brand-dot">.</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    <nav class="nav" id="nav">
-      <a href="#sobre">Sobre</a><a href="#competencias">Competências</a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#formacao">Formação</a>
-      <a class="nav-contact" href="#contato">Contato <span>↗</span></a>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#inicio" aria-label="Lucas Marçal — Voltar ao início">
+      <span class="brand-mark" aria-hidden="true">LM</span>
+      <span class="brand-text">Lucas Marçal<span class="brand-dot">.</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir ou fechar menu de navegação" aria-controls="nav" aria-expanded="false">
+      <span class="menu-lines" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#competencias">Competências</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#projetos">Projetos &amp; Labs</a>
+      <a href="#formacao">Formação</a>
+      <a class="nav-contact" href="#contato">Contato <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero section-wrap" id="inicio">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> REDES DE COMPUTADORES · INFRAESTRUTURA DE TI</div>
-        <h1>Conectando tecnologia,<br><span>infraestrutura e pessoas.</span></h1>
-        <p class="hero-text">Sou Lucas Marçal, profissional de Tecnologia da Informação com experiência em suporte corporativo, operações de NOC e infraestrutura. Aqui compartilho minha trajetória, conhecimentos e projetos.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projetos">Explorar projetos <span>↗</span></a>
-          <a class="button button-secondary" href="#contato">Entrar em contato</a>
+  <main id="main-content">
+    <!-- 2. Apresentação profissional (Hero) -->
+    <section class="hero" id="inicio">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="ambient-glow glow-cyan"></div>
+        <div class="ambient-glow glow-blue"></div>
+        <div class="floating-badge badge-one"><code>PING 10.0.10.1 · 4ms TTL=64</code></div>
+        <div class="floating-badge badge-two"><code>SNMPv2c · INTERFACE UP</code></div>
+        <div class="floating-badge badge-three"><code>VPN TUNNEL · ESTABLISHED</code></div>
+      </div>
+
+      <div class="section-wrap hero-grid">
+        <div class="hero-copy reveal-on-load">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>REDES DE COMPUTADORES · INFRAESTRUTURA DE TI</span>
+          </div>
+
+          <h1>
+            Infraestrutura estável,<br>
+            <span>redes resilientes.</span>
+          </h1>
+
+          <p class="hero-text">
+            Sou <strong>Lucas Marçal</strong>, estudante de Redes de Computadores na Fatec Osasco e profissional de Infraestrutura de TI com atuação em monitoramento de ambientes, suporte corporativo, administração de sistemas e diagnóstico de redes.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projetos">
+              Explorar projetos &amp; labs <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" href="#contato">
+              Entrar em contato
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Osasco &amp; Grande São Paulo — SP</span>
+            <span>Foco em Redes, Cloud &amp; Operações</span>
+          </div>
         </div>
-        <div class="hero-meta"><span>📍 Osasco — SP</span><span>Redes de Computadores</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Ilustração abstrata de infraestrutura de rede">
-        <div class="visual-grid"></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="network-core"><span class="core-symbol">⌘</span><small>NETWORK<br>INFRASTRUCTURE</small></div>
-        <div class="node node-a"><span>◈</span><small>NETWORK</small></div>
-        <div class="node node-b"><span>▤</span><small>SYSTEMS</small></div>
-        <div class="node node-c"><span>⌁</span><small>MONITORING</small></div>
-        <div class="connection-label">CONNECTED ENVIRONMENT <i></i></div>
+
+        <div class="hero-visual reveal-on-load" id="heroVisual" aria-label="Diagrama interativo de topologia e infraestrutura de rede">
+          <div class="visual-grid" aria-hidden="true"></div>
+
+          <svg class="topology-svg" viewBox="0 0 520 420" aria-hidden="true">
+            <defs>
+              <linearGradient id="linkGradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.25" />
+              </linearGradient>
+              <linearGradient id="linkGradBlue" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.25" />
+              </linearGradient>
+            </defs>
+            <line class="net-line" x1="260" y1="205" x2="112" y2="112" stroke="url(#linkGradCyan)" />
+            <line class="net-line" x1="260" y1="205" x2="408" y2="118" stroke="url(#linkGradBlue)" />
+            <line class="net-line" x1="260" y1="205" x2="128" y2="318" stroke="url(#linkGradBlue)" />
+            <line class="net-line" x1="260" y1="205" x2="395" y2="314" stroke="url(#linkGradCyan)" />
+            <line class="net-line net-line-dashed" x1="112" y1="112" x2="408" y2="118" />
+            <line class="net-line net-line-dashed" x1="128" y1="318" x2="395" y2="314" />
+
+            <circle class="pulse-packet packet-a" r="4" fill="#38bdf8">
+              <animateMotion dur="3.6s" repeatCount="indefinite" path="M 112 112 L 260 205 L 395 314" />
+            </circle>
+            <circle class="pulse-packet packet-b" r="4" fill="#60a5fa">
+              <animateMotion dur="4.2s" repeatCount="indefinite" path="M 408 118 L 260 205 L 128 318" />
+            </circle>
+          </svg>
+
+          <div class="orbit orbit-one" data-depth="0.03"></div>
+          <div class="orbit orbit-two" data-depth="-0.04"></div>
+
+          <div class="network-core" data-depth="0.06">
+            <span class="core-badge">CORE / NOC</span>
+            <span class="core-symbol" aria-hidden="true">⌘</span>
+            <small>INFRASTRUCTURE<br>BACKBONE</small>
+          </div>
+
+          <div class="node node-a" data-depth="0.08">
+            <span aria-hidden="true">◈</span>
+            <small>ROUTING &amp; VPN</small>
+          </div>
+
+          <div class="node node-b" data-depth="0.09">
+            <span aria-hidden="true">▤</span>
+            <small>AD &amp; M365</small>
+          </div>
+
+          <div class="node node-c" data-depth="0.07">
+            <span aria-hidden="true">⌁</span>
+            <small>ZABBIX / WUG</small>
+          </div>
+
+          <div class="node node-d" data-depth="0.08">
+            <span aria-hidden="true">▣</span>
+            <small>INTUNE &amp; VDI</small>
+          </div>
+
+          <div class="connection-label">
+            <span>TELEMETRY &amp; CONNECTIVITY</span>
+            <i aria-hidden="true"></i>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="ticker" aria-label="Áreas de atuação"><div>INFRAESTRUTURA <b>✳</b> REDES <b>✳</b> MONITORAMENTO <b>✳</b> SUPORTE CORPORATIVO <b>✳</b> NOC <b>✳</b> INFRAESTRUTURA <b>✳</b> REDES <b>✳</b></div></section>
-
-    <section class="section-wrap section" id="sobre">
-      <div class="section-heading"><div><span class="section-kicker">01 / SOBRE</span><h2>Um pouco sobre mim<span class="accent">.</span></h2></div><p class="section-intro">Tecnologia aplicada à estabilidade, conectividade e evolução dos ambientes corporativos.</p></div>
-      <div class="about-grid">
-        <div class="about-main"><p>Minha trajetória em TI é construída a partir da atuação em ambientes corporativos, com foco em suporte, infraestrutura e redes de computadores.</p><p>Tenho experiência com atendimento técnico, análise de incidentes, monitoramento de ativos e apoio à administração de ambientes. Gosto de investigar problemas, entender suas causas e documentar soluções.</p><p>Atualmente, curso <strong>Redes de Computadores na Fatec Osasco</strong>, aprofundando meus conhecimentos em conectividade, serviços de rede, sistemas e infraestrutura.</p></div>
-        <div class="about-highlight"><span class="quote-mark">“</span><p>Entender o ambiente é o primeiro passo para resolver o problema de forma consistente.</p><span class="highlight-caption">MINHA FORMA DE TRABALHAR</span></div>
+    <!-- Faixa contínua de especialidades -->
+    <section class="ticker" aria-label="Áreas e tecnologias de atuação">
+      <div class="ticker-track">
+        <span>REDES DE COMPUTADORES</span><b>//</b>
+        <span>ZABBIX &amp; WHATSUP GOLD</span><b>//</b>
+        <span>ACTIVE DIRECTORY</span><b>//</b>
+        <span>MICROSOFT 365</span><b>//</b>
+        <span>INTUNE &amp; AUTOPILOT</span><b>//</b>
+        <span>SCCM</span><b>//</b>
+        <span>WINDOWS SERVER &amp; VDI</span><b>//</b>
+        <span>VPN &amp; DIAGNÓSTICO DE REDE</span><b>//</b>
+        <span>REDES DE COMPUTADORES</span><b>//</b>
+        <span>ZABBIX &amp; WHATSUP GOLD</span><b>//</b>
+        <span>ACTIVE DIRECTORY</span><b>//</b>
+        <span>MICROSOFT 365</span><b>//</b>
+        <span>INTUNE &amp; AUTOPILOT</span><b>//</b>
+        <span>SCCM</span><b>//</b>
+        <span>WINDOWS SERVER &amp; VDI</span><b>//</b>
+        <span>VPN &amp; DIAGNÓSTICO DE REDE</span><b>//</b>
       </div>
     </section>
 
-    <section class="section section-muted" id="competencias">
-      <div class="section-wrap">
-        <div class="section-heading"><div><span class="section-kicker">02 / COMPETÊNCIAS</span><h2>Conhecimentos técnicos<span class="accent">.</span></h2></div><p class="section-intro">Ferramentas e tecnologias com as quais tive contato profissional ou acadêmico.</p></div>
+    <!-- 3. Sobre mim -->
+    <section class="section section-dark" id="sobre">
+      <div class="section-wrap reveal-on-scroll">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">01 / SOBRE MIM</span>
+            <h2>Investigação técnica, clareza e confiabilidade<span class="accent">.</span></h2>
+          </div>
+          <p class="section-intro">
+            Abordagem prática voltada à estabilidade de serviços, diagnóstico de causas raiz e evolução contínua em infraestrutura.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-main">
+            <p>
+              Construí minha base em Tecnologia da Informação atuando diretamente em ambientes corporativos, com foco em suporte técnico, operação e monitoramento de infraestrutura, gestão de estações e conectividade de rede.
+            </p>
+            <p>
+              No dia a dia, valorizo o raciocínio metódico diante de incidentes: mapear o caminho do pacote ou da autenticação, isolar variáveis entre rede, sistema operacional, identidade e nuvem, e registrar procedimentos claros para facilitar a manutenção do ambiente.
+            </p>
+            <p>
+              Paralelamente à rotina operacional, curso <strong>Redes de Computadores na Fatec Osasco</strong>, aprofundando fundamentos de protocolos, roteamento, serviços de rede, administração de servidores e arquiteturas modernas de infraestrutura e nuvem.
+            </p>
+          </div>
+
+          <aside class="about-highlight" aria-label="Princípio de trabalho">
+            <div class="highlight-glow" aria-hidden="true"></div>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p>Diagnosticar com precisão é entender como cada camada se comunica antes de aplicar a correção.</p>
+            <span class="highlight-caption">DIRETRIZ DE INFRAESTRUTURA &amp; SUPORTE</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Competências técnicas -->
+    <section class="section section-deep" id="competencias">
+      <div class="section-wrap reveal-on-scroll">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">02 / COMPETÊNCIAS TÉCNICAS</span>
+            <h2>Stack e áreas de atuação<span class="accent">.</span></h2>
+          </div>
+          <p class="section-intro">
+            Tecnologias, plataformas e práticas aplicadas em rotinas de suporte, operações e estudos de redes.
+          </p>
+        </div>
+
         <div class="skills-grid">
-          <article class="skill-card"><div class="skill-icon">⌘</div><h3>Redes & conectividade</h3><p>Fundamentos de redes, TCP/IP, VLAN, VPN, Wi-Fi, switching e troubleshooting.</p><div class="tags"><span>TCP/IP</span><span>VLAN</span><span>VPN</span><span>Wi-Fi</span></div></article>
-          <article class="skill-card"><div class="skill-icon">▣</div><h3>Infraestrutura & sistemas</h3><p>Suporte a ambientes Windows, serviços corporativos, estações e dispositivos.</p><div class="tags"><span>Windows</span><span>Windows Server</span><span>Active Directory</span><span>VDI</span></div></article>
-          <article class="skill-card"><div class="skill-icon">◉</div><h3>Monitoramento & NOC</h3><p>Acompanhamento de alertas, análise de disponibilidade e tratamento de incidentes.</p><div class="tags"><span>Zabbix</span><span>WhatsUp Gold</span><span>SNMP</span><span>ICMP</span></div></article>
-          <article class="skill-card"><div class="skill-icon">▤</div><h3>Gestão de dispositivos</h3><p>Provisionamento, configuração e suporte ao ciclo de vida de equipamentos.</p><div class="tags"><span>Intune</span><span>Autopilot</span><span>SCCM</span><span>Microsoft 365</span></div></article>
-          <article class="skill-card"><div class="skill-icon">⌁</div><h3>Suporte & operações</h3><p>Investigação de falhas, atendimento, documentação e acompanhamento de chamados.</p><div class="tags"><span>IT Support</span><span>Incidentes</span><span>Documentação</span></div></article>
-          <article class="skill-card"><div class="skill-icon">⌘</div><h3>Ferramentas & linha de comando</h3><p>Utilização de ferramentas de diagnóstico e comandos para análise técnica.</p><div class="tags"><span>PowerShell</span><span>CMD</span><span>Linux</span></div></article>
+          <article class="skill-card glass-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">◈</div>
+              <span class="skill-code">NET-01</span>
+            </div>
+            <h3>Redes, VPN e Diagnóstico</h3>
+            <p>Análise de conectividade, testes de rota e latência, resolução de falhas de acesso remoto via VPN, endereçamento IP e investigação de gargalos de rede.</p>
+            <div class="tags">
+              <span>TCP/IP</span>
+              <span>VPN</span>
+              <span>Diagnóstico de Rede</span>
+              <span>Conectividade</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">◉</div>
+              <span class="skill-code">MON-02</span>
+            </div>
+            <h3>Monitoramento de Infraestrutura</h3>
+            <p>Acompanhamento de disponibilidade e saúde de ativos de rede e servidores com Zabbix e WhatsUp Gold, triagem de alertas e apoio na contenção de indisponibilidades.</p>
+            <div class="tags">
+              <span>Zabbix</span>
+              <span>WhatsUp Gold</span>
+              <span>Monitoramento</span>
+              <span>Disponibilidade</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">▣</div>
+              <span class="skill-code">SYS-03</span>
+            </div>
+            <h3>Windows Server, AD e VDI</h3>
+            <p>Suporte e administração de ambientes Windows Server, contas, grupos e políticas no Active Directory, além de rotinas relacionadas a ambientes virtualizados (VDI).</p>
+            <div class="tags">
+              <span>Windows Server</span>
+              <span>Active Directory</span>
+              <span>VDI</span>
+              <span>Infraestrutura</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">▤</div>
+              <span class="skill-code">MDM-04</span>
+            </div>
+            <h3>M365, Intune, Autopilot e SCCM</h3>
+            <p>Suporte ao ecossistema Microsoft 365, implantação e gerenciamento de dispositivos corporativos via Microsoft Intune, Windows Autopilot e SCCM.</p>
+            <div class="tags">
+              <span>Microsoft 365</span>
+              <span>Intune</span>
+              <span>Windows Autopilot</span>
+              <span>SCCM</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">⌁</div>
+              <span class="skill-code">OPS-05</span>
+            </div>
+            <h3>Suporte Corporativo e Incidentes</h3>
+            <p>Atendimento de chamados e incidentes de infraestrutura corporativa, análise de sintomas reportados por usuários e condução estruturada até a resolução.</p>
+            <div class="tags">
+              <span>Suporte Corporativo</span>
+              <span>Incidentes</span>
+              <span>Troubleshooting</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">⌘</div>
+              <span class="skill-code">DOC-06</span>
+            </div>
+            <h3>Documentação Técnica</h3>
+            <p>Elaboração de registros técnicos, procedimentos operacionais, diagnóstico de falhas e histórico de mudanças para padronizar o atendimento e reduzir recorrências.</p>
+            <div class="tags">
+              <span>Documentação Técnica</span>
+              <span>Padronização</span>
+              <span>Base de Conhecimento</span>
+            </div>
+          </article>
         </div>
-        <p class="small-note">Observação: a lista representa áreas de contato e conhecimento. Ajuste os itens para refletir com precisão seu nível de domínio em cada tecnologia.</p>
       </div>
     </section>
 
-    <section class="section section-wrap" id="experiencia">
-      <div class="section-heading"><div><span class="section-kicker">03 / TRAJETÓRIA</span><h2>Experiência profissional<span class="accent">.</span></h2></div><p class="section-intro">Atuação em suporte corporativo, gestão de dispositivos e operações de monitoramento.</p></div>
-      <div class="timeline">
-        <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-date">EXPERIÊNCIA EM TI</div><div class="timeline-content"><h3>Infraestrutura e suporte corporativo</h3><p class="timeline-subtitle">Suporte técnico · Gestão de endpoints · Serviços corporativos</p><ul><li>Atendimento e resolução de incidentes relacionados a estações, acessos e conectividade.</li><li>Apoio ao provisionamento e gerenciamento de dispositivos com SCCM, Intune e Windows Autopilot.</li><li>Suporte a Active Directory, Microsoft 365, VPN, compartilhamentos e autenticação multifator.</li><li>Utilização de PowerShell e CMD para testes e diagnósticos técnicos.</li></ul></div></article>
-        <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-date">OPERAÇÕES DE NOC</div><div class="timeline-content"><h3>Monitoramento de infraestrutura</h3><p class="timeline-subtitle">NOC · Monitoramento · Tratamento de incidentes</p><ul><li>Monitoramento de servidores, firewalls, pontos de acesso e switches.</li><li>Acompanhamento de alertas e eventos por ferramentas como Zabbix e WhatsUp Gold.</li><li>Registro, análise inicial e encaminhamento de incidentes.</li></ul></div></article>
+    <!-- 5. Experiência profissional -->
+    <section class="section section-dark" id="experiencia">
+      <div class="section-wrap reveal-on-scroll">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">03 / EXPERIÊNCIA PROFISSIONAL</span>
+            <h2>Atuação em infraestrutura e suporte<span class="accent">.</span></h2>
+          </div>
+          <p class="section-intro">
+            Experiência prática em operações de monitoramento, suporte corporativo, serviços de diretório e gestão de ambientes.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item glass-card">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">INFRAESTRUTURA &amp; SUPORTE</span>
+              <span class="timeline-badge">AMBIENTE CORPORATIVO</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Suporte e Infraestrutura Corporativa</h3>
+              <p class="timeline-subtitle">Active Directory · Microsoft 365 · SCCM · Intune · Windows Autopilot · Windows Server · VDI · VPN</p>
+              <ul>
+                <li>Atendimento e resolução de incidentes técnicos em estações de trabalho, acessos corporativos, serviços de rede e conectividade.</li>
+                <li>Suporte e administração de usuários, permissões e recursos em Active Directory e Windows Server, além de rotinas em ambientes VDI.</li>
+                <li>Apoio à gestão, configuração e implantação de dispositivos com Microsoft 365, SCCM, Microsoft Intune e Windows Autopilot.</li>
+                <li>Diagnóstico de falhas de acesso remoto via VPN, resolução de rede e redação de documentação técnica para suporte e continuidade operacional.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item glass-card">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">MONITORAMENTO DE REDES</span>
+              <span class="timeline-badge">DISPONIBILIDADE &amp; ALERTAS</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Monitoramento de Infraestrutura com Zabbix e WhatsUp Gold</h3>
+              <p class="timeline-subtitle">Zabbix · WhatsUp Gold · Diagnóstico de Rede · Tratamento de Incidentes</p>
+              <ul>
+                <li>Monitoramento contínuo da disponibilidade e do comportamento de hosts, enlaces, servidores e equipamentos de rede por meio de Zabbix e WhatsUp Gold.</li>
+                <li>Triagem e análise inicial de alertas e eventos críticos, realizando testes de conectividade e diagnóstico para identificar a origem das falhas.</li>
+                <li>Registro detalhado de incidentes e apoio na coordenação de ações corretivas e documentação técnica do ambiente monitorado.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
-      <p class="small-note">Os textos estão em formato resumido. Inclua nomes de empresas, cargos e períodos somente se desejar torná-los públicos.</p>
     </section>
 
-    <section class="section section-muted" id="projetos">
-      <div class="section-wrap">
-        <div class="section-heading projects-heading"><div><span class="section-kicker">04 / PORTFÓLIO</span><h2>Projetos em destaque<span class="accent">.</span></h2></div><button class="button button-primary" id="openProjectForm">＋ Adicionar projeto</button></div>
-        <p class="section-intro project-intro">Projetos acadêmicos, laboratórios e estudos técnicos que demonstram minha evolução na área.</p>
+    <!-- 6. Projetos e laboratórios -->
+    <section class="section section-deep" id="projetos">
+      <div class="section-wrap reveal-on-scroll">
+        <div class="section-heading projects-heading">
+          <div>
+            <span class="section-kicker">04 / PROJETOS E LABORATÓRIOS</span>
+            <h2>Laboratórios práticos e estudos técnicos<span class="accent">.</span></h2>
+          </div>
+          <button class="button button-primary" id="openProjectForm" type="button">
+            <span aria-hidden="true">＋</span> Adicionar projeto ou lab
+          </button>
+        </div>
+
+        <p class="section-intro project-intro">
+          Ambientes de laboratório, estudos de redes e projetos em desenvolvimento. Você pode adicionar novos cards com link do GitHub diretamente pela interface.
+        </p>
+
         <div class="project-grid" id="projectGrid"></div>
-        <div class="empty-state hidden" id="emptyState"><div>⌁</div><h3>Seu próximo projeto começa aqui.</h3><p>Use “Adicionar projeto” para incluir um trabalho ao portfólio.</p></div>
-        <p class="storage-warning"><span>ⓘ</span> Nesta versão inicial, os projetos adicionados ficam salvos somente neste navegador. Para que as alterações apareçam para todos os visitantes do site, será necessário atualizar os arquivos do GitHub ou integrar um banco de dados.</p>
+
+        <div class="empty-state hidden" id="emptyState">
+          <div aria-hidden="true">⌁</div>
+          <h3>Nenhum projeto ou laboratório exibido no momento.</h3>
+          <p>Clique em “Adicionar projeto ou lab” para cadastrar um novo item com tecnologias e link do GitHub.</p>
+        </div>
+
+        <p class="storage-warning">
+          <span aria-hidden="true">ⓘ</span>
+          Os itens adicionados ou removidos pelo formulário ficam armazenados no <code>localStorage</code> deste navegador. Para publicar alterações permanentemente para todos os visitantes no GitHub Pages, atualize o array <code>initialProjects</code> no arquivo <code>script.js</code>.
+        </p>
       </div>
     </section>
 
-    <section class="section section-wrap" id="formacao">
-      <div class="section-heading"><div><span class="section-kicker">05 / FORMAÇÃO</span><h2>Formação acadêmica<span class="accent">.</span></h2></div></div>
-      <div class="education-card"><div class="education-icon">🎓</div><div><span class="education-status">EM ANDAMENTO</span><h3>Redes de Computadores</h3><p>Faculdade de Tecnologia de Osasco — Fatec Osasco</p><span class="education-detail">Tecnologia · Redes, infraestrutura e sistemas</span></div></div>
+    <!-- 7. Formação acadêmica -->
+    <section class="section section-dark" id="formacao">
+      <div class="section-wrap reveal-on-scroll">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">05 / FORMAÇÃO ACADÊMICA</span>
+            <h2>Graduação em tecnologia<span class="accent">.</span></h2>
+          </div>
+          <p class="section-intro">
+            Base teórica e prática em redes de computadores, protocolos, serviços de infraestrutura e administração de sistemas.
+          </p>
+        </div>
+
+        <div class="education-card glass-card">
+          <div class="education-icon" aria-hidden="true">🎓</div>
+          <div class="education-body">
+            <span class="education-status">GRADUAÇÃO EM ANDAMENTO</span>
+            <h3>Redes de Computadores</h3>
+            <p>Faculdade de Tecnologia de Osasco — Fatec Osasco</p>
+            <span class="education-detail">Foco acadêmico em arquitetura de redes, conectividade, serviços de rede e infraestrutura de TI</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="contact-section" id="contato"><div class="section-wrap contact-inner"><div><span class="section-kicker">06 / CONTATO</span><h2>Vamos conversar<span class="accent">?</span></h2><p>Estou aberto a conexões profissionais, troca de conhecimento e oportunidades na área de infraestrutura e redes.</p></div><div class="contact-links"><a id="linkedinLink" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a><a id="githubLink" href="https://github.com/" target="_blank" rel="noopener">GitHub <span>↗</span></a><a id="emailLink" href="mailto:seuemail@exemplo.com">E-mail <span>↗</span></a></div></div></section>
+    <!-- 8. Contato e redes profissionais -->
+    <section class="contact-section" id="contato">
+      <div class="section-wrap contact-inner reveal-on-scroll">
+        <div class="contact-copy">
+          <span class="section-kicker">06 / CONTATO E REDES PROFISSIONAIS</span>
+          <h2>Vamos conversar sobre infraestrutura e redes<span class="accent">?</span></h2>
+          <p>
+            Disponível para conexões no LinkedIn, troca técnica e oportunidades em Redes de Computadores, Infraestrutura de TI, Monitoramento e Suporte Corporativo.
+          </p>
+        </div>
+
+        <div class="contact-links" aria-label="Links de contato e perfis profissionais">
+          <a id="linkedinLink" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>LinkedIn</strong>
+              <small>Perfil profissional e conexões</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a id="githubLink" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>GitHub</strong>
+              <small>Repositórios, scripts e laboratórios</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a id="emailLink" href="mailto:contato@lucasmarcal.dev">
+            <span>
+              <strong>E-mail</strong>
+              <small>Contato direto para oportunidades</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer"><div class="section-wrap footer-inner"><span>© <span id="year"></span> Lucas Marçal</span><span>Desenvolvido com HTML, CSS e JavaScript.</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+  <!-- 9. Rodapé -->
+  <footer class="footer">
+    <div class="section-wrap footer-inner">
+      <span>© <span id="year"></span> Lucas Marçal · Redes de Computadores &amp; Infraestrutura de TI</span>
+      <span>Desenvolvido com HTML5 semântico, CSS3 e JavaScript puro.</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
 
-  <dialog class="project-dialog" id="projectDialog">
+  <!-- Modal para adicionar projetos / laboratórios -->
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
     <form id="projectForm" method="dialog">
-      <div class="dialog-header"><div><span class="section-kicker">NOVO ITEM NO PORTFÓLIO</span><h2>Adicionar projeto</h2></div><button type="button" class="close-dialog" id="closeProjectForm" aria-label="Fechar">×</button></div>
-      <label>Nome do projeto<input name="title" required maxlength="80" placeholder="Ex.: Laboratório de DHCP com Windows Server"></label>
-      <div class="form-row"><label>Categoria<select name="category"><option>Redes</option><option>Infraestrutura</option><option>Monitoramento</option><option>Cloud</option><option>Automação</option><option>Acadêmico</option><option>Outro</option></select></label><label>Tecnologias<input name="tech" placeholder="Windows Server, DHCP, pfSense"></label></div>
-      <label>Descrição<textarea name="description" required rows="4" maxlength="500" placeholder="Explique o objetivo, o que foi desenvolvido e o que você aprendeu."></textarea></label>
-      <label>Link do projeto (opcional)<input name="link" type="url" placeholder="https://github.com/usuario/projeto"></label>
-      <label>URL de imagem (opcional)<input name="image" type="url" placeholder="https://..."></label>
-      <div class="dialog-actions"><button type="button" class="button button-secondary" id="cancelProjectForm">Cancelar</button><button type="submit" class="button button-primary">Salvar projeto</button></div>
-      <p class="form-feedback" id="formFeedback" role="status"></p>
+      <div class="dialog-header">
+        <div>
+          <span class="section-kicker">PORTFÓLIO TÉCNICO</span>
+          <h2 id="dialogTitle">Adicionar projeto ou laboratório</h2>
+        </div>
+        <button type="button" class="close-dialog" id="closeProjectForm" aria-label="Fechar janela">×</button>
+      </div>
+
+      <label>
+        Nome do projeto ou laboratório
+        <input name="title" type="text" required maxlength="85" placeholder="Ex.: Laboratório de Monitoramento ICMP e SNMP no Zabbix">
+      </label>
+
+      <div class="form-row">
+        <label>
+          Status / Tipo
+          <select name="category">
+            <option value="Laboratório de Estudo">Laboratório de Estudo</option>
+            <option value="Projeto em Desenvolvimento">Projeto em Desenvolvimento</option>
+            <option value="Redes &amp; Conectividade">Redes &amp; Conectividade</option>
+            <option value="Monitoramento">Monitoramento</option>
+            <option value="Infraestrutura &amp; Cloud">Infraestrutura &amp; Cloud</option>
+            <option value="Acadêmico">Acadêmico</option>
+          </select>
+        </label>
+
+        <label>
+          Tecnologias utilizadas
+          <input name="tech" type="text" maxlength="140" placeholder="Zabbix, Windows Server, VPN, Intune">
+        </label>
+      </div>
+
+      <label>
+        Descrição técnica
+        <textarea name="description" required rows="4" maxlength="500" placeholder="Descreva o cenário testado, o objetivo técnico e os aprendizados obtidos."></textarea>
+      </label>
+
+      <label>
+        Link do GitHub (opcional)
+        <input name="link" type="url" placeholder="https://github.com/seu-usuario/seu-repositorio">
+      </label>
+
+      <label>
+        URL de imagem de infraestrutura (opcional)
+        <input name="image" type="url" placeholder="https://images.unsplash.com/...">
+      </label>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" id="cancelProjectForm">Cancelar</button>
+        <button type="submit" class="button button-primary">Salvar no portfólio</button>
+      </div>
+
+      <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
     </form>
   </dialog>
-  <script src="js/script.js"></script>
+
+  <script src="./script.js"></script>
 </body>
 </html>
