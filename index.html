@@ -377,7 +377,7 @@
         </div>
 
         <p class="section-intro project-intro">
-          Ambientes de laboratório, estudos de redes e projetos em desenvolvimento. Você pode adicionar novos cards com link do GitHub diretamente pela interface.
+          Ambientes de laboratório, estudos de redes e projetos em desenvolvimento. Você pode carregar <strong>imagens</strong> ou <strong>vídeos</strong> (arquivo local ou link) junto com o repositório do GitHub.
         </p>
 
         <div class="project-grid" id="projectGrid"></div>
@@ -385,12 +385,12 @@
         <div class="empty-state hidden" id="emptyState">
           <div aria-hidden="true">⌁</div>
           <h3>Nenhum projeto ou laboratório exibido no momento.</h3>
-          <p>Clique em “Adicionar projeto ou lab” para cadastrar um novo item com tecnologias e link do GitHub.</p>
+          <p>Clique em “Adicionar projeto ou lab” para cadastrar um item com imagem ou vídeo e link do GitHub.</p>
         </div>
 
         <p class="storage-warning">
           <span aria-hidden="true">ⓘ</span>
-          Os itens adicionados ou removidos pelo formulário ficam armazenados no <code>localStorage</code> deste navegador. Para publicar alterações permanentemente para todos os visitantes no GitHub Pages, atualize o array <code>initialProjects</code> no arquivo <code>script.js</code>.
+          Os itens e arquivos locais (imagens e vídeos) enviados pelo formulário ficam salvos no armazenamento do navegador (<code>localStorage</code> + <code>IndexedDB</code>). Para tornar os projetos visíveis a todos os visitantes no GitHub Pages, adicione os arquivos na raiz do repositório e referencie-os no array <code>initialProjects</code> em <code>script.js</code>.
         </p>
       </div>
     </section>
@@ -432,6 +432,14 @@
         </div>
 
         <div class="contact-links" aria-label="Links de contato e perfis profissionais">
+          <a id="whatsappLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>WhatsApp</strong>
+              <small>Mensagem direta e rápida</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+
           <a id="linkedinLink" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
             <span>
               <strong>LinkedIn</strong>
@@ -469,7 +477,7 @@
     </div>
   </footer>
 
-  <!-- Modal para adicionar projetos / laboratórios -->
+  <!-- Modal para adicionar projetos / laboratórios (Imagem ou Vídeo) -->
   <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
     <form id="projectForm" method="dialog">
       <div class="dialog-header">
@@ -506,17 +514,40 @@
 
       <label>
         Descrição técnica
-        <textarea name="description" required rows="4" maxlength="500" placeholder="Descreva o cenário testado, o objetivo técnico e os aprendizados obtidos."></textarea>
+        <textarea name="description" required rows="3" maxlength="500" placeholder="Descreva o cenário testado, o objetivo técnico e os aprendizados obtidos."></textarea>
       </label>
+
+      <!-- Seletor de formato de mídia -->
+      <div class="media-box">
+        <span class="media-box-title">Formato de mídia do card</span>
+        <div class="media-type-switch" role="radiogroup" aria-label="Formato de mídia">
+          <label class="media-radio">
+            <input type="radio" name="mediaType" value="image" checked>
+            <span>Imagem (JPG, PNG, WebP)</span>
+          </label>
+          <label class="media-radio">
+            <input type="radio" name="mediaType" value="video">
+            <span>Vídeo (MP4, WebM, YouTube/Vimeo)</span>
+          </label>
+        </div>
+
+        <label class="file-upload-label" id="fileUploadLabel">
+          <span id="fileInputTitle">Carregar arquivo de imagem do computador</span>
+          <input id="mediaFileInput" name="mediaFile" type="file" accept="image/*">
+          <small class="field-hint" id="fileInputHint">Formatos aceitos: PNG, JPG, WebP ou GIF.</small>
+        </label>
+
+        <label>
+          <span id="urlInputTitle">Ou informe a URL da imagem (opcional)</span>
+          <input id="mediaUrlInput" name="mediaUrl" type="url" placeholder="https://images.unsplash.com/...">
+        </label>
+
+        <div class="media-preview hidden" id="mediaPreviewBox" aria-live="polite"></div>
+      </div>
 
       <label>
         Link do GitHub (opcional)
         <input name="link" type="url" placeholder="https://github.com/seu-usuario/seu-repositorio">
-      </label>
-
-      <label>
-        URL de imagem de infraestrutura (opcional)
-        <input name="image" type="url" placeholder="https://images.unsplash.com/...">
       </label>
 
       <div class="dialog-actions">
