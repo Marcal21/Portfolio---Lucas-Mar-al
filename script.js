@@ -11,7 +11,7 @@ const IDB_STORE = "mediaFiles";
 // Atualize estes links com seus dados reais antes de publicar no GitHub Pages.
 // Para o WhatsApp, informe DDI + DDD + número (ex.: "5511999999999").
 const profileLinks = {
-  whatsapp: "5511999999999",
+  whatsapp: "5511965415546",
   whatsappMessage: "Olá Lucas, vi seu portfólio de Redes e Infraestrutura de TI e gostaria de conversar.",
   linkedin: "https://www.linkedin.com/",
   github: "https://github.com/",
