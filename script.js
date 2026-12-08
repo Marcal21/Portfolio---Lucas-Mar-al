@@ -14,8 +14,8 @@ const profileLinks = {
   whatsapp: "5511965415546",
   whatsappMessage: "Olá Lucas, vi seu portfólio de Redes e Infraestrutura de TI e gostaria de conversar.",
   linkedin: "https://www.linkedin.com/",
-  github: "https://github.com/",
-  email: "contato@lucasmarcal.dev"
+  github: "https://github.com/Marcal21",
+  email: "marcal.lucas21@gmail.com"
 };
 
 // Projetos e laboratórios iniciais.
