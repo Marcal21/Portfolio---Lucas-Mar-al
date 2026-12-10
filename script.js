@@ -1,15 +1,23 @@
 /* =========================================================
    PORTFÓLIO — LUCAS MARÇAL (@Marcal21)
-   Interatividade, Projetos (Imagem + Vídeo), Estante de Troféus
-   de Certificados com links do Google Drive e animações
+   Sincronização automática da pasta do Google Drive na Estante
+   de Troféus + Projetos (Imagem e Vídeo)
    ========================================================= */
 
 const STORAGE_KEY = "lucas-marcal-infra-portfolio-v3";
-const CERTS_STORAGE_KEY = "lucas-marcal-trophy-certs-v1";
 const IDB_NAME = "lucas-marcal-portfolio-media-db";
 const IDB_STORE = "mediaFiles";
 
-// Links e contatos profissionais atualizados
+// Configuração da pasta pública do Google Drive onde você sobe os certificados:
+// 1. Deixe a pasta compartilhada como "Qualquer pessoa com o link (Leitor)".
+// 2. A API Key já está configurada para listar automaticamente todo arquivo novo enviado à pasta.
+const driveConfig = {
+  folderId: "1fvGRCOO_KAacd58xhYrLSQQ9rCMyok-7",
+  folderUrl: "https://drive.google.com/drive/folders/1fvGRCOO_KAacd58xhYrLSQQ9rCMyok-7?usp=drive_link",
+  googleDriveApiKey: "AIzaSyA703nJvukwrFrXNc54lfyGMqKTMmSMC8g"
+};
+
+// Links e contatos profissionais
 const profileLinks = {
   whatsapp: "5511999999999",
   whatsappMessage: "Olá Lucas, vi seu portfólio de Redes e Infraestrutura de TI e gostaria de conversar.",
@@ -18,29 +26,21 @@ const profileLinks = {
   email: "lucas.marcal@outlook.com.br"
 };
 
-// Certificados na estante de troféus:
-// Substitua driveUrl pelo link de compartilhamento de cada credencial no Google Drive.
-const initialCertificates = [
+// Lista de backup exibida caso a pasta esteja vazia ou ainda sem permissões públicas
+const fallbackCertificates = [
   {
     id: "cert-nerdio-ncf100",
     title: "Nerdio Cloud Fundamentals (NCF-100)",
     issuer: "Nerdio · Cloud & AVD",
     trophyStyle: "gold",
-    driveUrl: "https://drive.google.com/"
+    driveUrl: driveConfig.folderUrl
   },
   {
     id: "cert-ms-identity",
     title: "Microsoft Identity Services",
     issuer: "Identidade & Acesso",
     trophyStyle: "silver",
-    driveUrl: "https://drive.google.com/"
-  },
-  {
-    id: "cert-add-more-drive",
-    title: "Credencial no Google Drive",
-    issuer: "Adicione seu link aqui",
-    trophyStyle: "obsidian",
-    driveUrl: "https://drive.google.com/"
+    driveUrl: driveConfig.folderUrl
   }
 ];
 
@@ -88,9 +88,7 @@ const form = document.getElementById("projectForm");
 const feedback = document.getElementById("formFeedback");
 
 const trophyCabinet = document.getElementById("trophyCabinet");
-const certDialog = document.getElementById("certDialog");
-const certForm = document.getElementById("certForm");
-const certFeedback = document.getElementById("certFormFeedback");
+const driveSyncStatus = document.getElementById("driveSyncStatus");
 
 const mediaFileInput = document.getElementById("mediaFileInput");
 const mediaUrlInput = document.getElementById("mediaUrlInput");
@@ -244,24 +242,14 @@ function createCoverFallback(label = "NET // LAB") {
 }
 
 // =========================================================
-// Estante de Troféus de Certificações (Google Drive)
+// Estante de Troféus Sincronizada Automaticamente com o Drive
 // =========================================================
-function getCertificates() {
-  try {
-    const saved = localStorage.getItem(CERTS_STORAGE_KEY);
-    if (saved === null) {
-      return initialCertificates;
-    }
-    const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed : initialCertificates;
-  } catch (error) {
-    console.error("Erro ao ler certificados:", error);
-    return initialCertificates;
-  }
-}
-
-function saveCertificates(certs) {
-  localStorage.setItem(CERTS_STORAGE_KEY, JSON.stringify(certs));
+function cleanCertificateFileName(fileName = "") {
+  return String(fileName)
+    .replace(/\.(pdf|png|jpg|jpeg|webp)$/i, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function createTrophySVG(style = "gold", uniqueId = "t1") {
@@ -299,23 +287,40 @@ function createTrophySVG(style = "gold", uniqueId = "t1") {
   `;
 }
 
-function renderTrophyCabinet() {
-  if (!trophyCabinet) return;
-  const certs = getCertificates();
-  trophyCabinet.innerHTML = "";
-
-  if (certs.length === 0) {
-    trophyCabinet.innerHTML = `
-      <div class="empty-state">
-        <div aria-hidden="true">🏆</div>
-        <h3>Sua estante de certificações está vazia.</h3>
-        <p>Clique em “Adicionar troféu / link Drive” para inserir seu primeiro certificado.</p>
-      </div>
-    `;
-    return;
+async function fetchCertificatesFromDriveFolder() {
+  if (!driveConfig.googleDriveApiKey || !driveConfig.folderId) {
+    return null;
   }
 
-  // Agrupa os troféus em nichos de 3 por prateleira, como na estante do anexo
+  const query = encodeURIComponent(
+    `'${driveConfig.folderId}' in parents and trashed = false and mimeType != 'application/vnd.google-apps.folder'`
+  );
+  const fields = encodeURIComponent("files(id,name,webViewLink,createdTime)");
+  const orderBy = encodeURIComponent("createdTime desc");
+  const apiUrl = `https://www.googleapis.com/drive/v3/files?q=${query}&fields=${fields}&orderBy=${orderBy}&pageSize=50&key=${encodeURIComponent(driveConfig.googleDriveApiKey)}`;
+
+  const response = await fetch(apiUrl);
+  if (!response.ok) {
+    throw new Error(`Falha ao consultar pasta do Drive (${response.status})`);
+  }
+
+  const data = await response.json();
+  const files = Array.isArray(data.files) ? data.files : [];
+  const styles = ["gold", "silver", "obsidian"];
+
+  return files.map((file, index) => ({
+    id: file.id,
+    title: cleanCertificateFileName(file.name),
+    issuer: "Credencial Verificada",
+    trophyStyle: styles[index % styles.length],
+    driveUrl: file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`
+  }));
+}
+
+function renderShelfList(certs) {
+  if (!trophyCabinet) return;
+  trophyCabinet.innerHTML = "";
+
   const perShelf = 3;
   for (let i = 0; i < certs.length; i += perShelf) {
     const chunk = certs.slice(i, i + perShelf);
@@ -333,24 +338,22 @@ function renderTrophyCabinet() {
     chunk.forEach((cert, idx) => {
       const safeHref = cert.driveUrl && /^https?:\/\//i.test(cert.driveUrl.trim())
         ? escapeHTML(cert.driveUrl.trim())
-        : "https://drive.google.com/";
+        : driveConfig.folderUrl;
 
-      const wrapper = document.createElement("div");
-      wrapper.className = "trophy-card";
+      const cardLink = document.createElement("a");
+      cardLink.className = "trophy-card";
+      cardLink.href = safeHref;
+      cardLink.target = "_blank";
+      cardLink.rel = "noopener noreferrer";
+      cardLink.setAttribute("aria-label", `Abrir certificado ${cert.title}`);
 
-      wrapper.innerHTML = `
-        <button class="trophy-delete" type="button" data-delete-cert="${escapeHTML(cert.id)}" aria-label="Remover troféu ${escapeHTML(cert.title)}">
-          ×
-        </button>
-        <a href="${safeHref}" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado ${escapeHTML(cert.title)} no Google Drive">
-          ${createTrophySVG(cert.trophyStyle || "gold", `${cert.id}-${idx}`)}
-          <h3 class="trophy-title">${escapeHTML(cert.title)}</h3>
-          <span class="trophy-issuer">${escapeHTML(cert.issuer || "Credencial Digital")}</span>
-          <span class="trophy-link-cta">Abrir no Drive <span aria-hidden="true">↗</span></span>
-        </a>
+      cardLink.innerHTML = `
+        ${createTrophySVG(cert.trophyStyle || "gold", `${cert.id}-${idx}`)}
+        <h3 class="trophy-title">${escapeHTML(cert.title)}</h3>
+        <span class="trophy-issuer">${escapeHTML(cert.issuer || "Credencial Digital")}</span>
       `;
 
-      row.appendChild(wrapper);
+      row.appendChild(cardLink);
     });
 
     shelf.appendChild(spotlights);
@@ -359,86 +362,23 @@ function renderTrophyCabinet() {
   }
 }
 
-// Modal de troféus de certificações
-const openCertBtn = document.getElementById("openCertForm");
-const closeCertBtn = document.getElementById("closeCertForm");
-const cancelCertBtn = document.getElementById("cancelCertForm");
+async function initTrophyCabinet() {
+  if (!trophyCabinet) return;
 
-function closeCertDialog() {
-  if (certDialog && certDialog.open) {
-    certDialog.close();
+  try {
+    const driveCerts = await fetchCertificatesFromDriveFolder();
+    if (driveCerts && driveCerts.length > 0) {
+      renderShelfList(driveCerts);
+      if (driveSyncStatus) {
+        driveSyncStatus.querySelector("span").textContent = `${driveCerts.length} certificado(s) sincronizado(s)`;
+      }
+      return;
+    }
+  } catch (error) {
+    console.warn("Usando lista local de certificados:", error);
   }
-}
 
-if (openCertBtn && certDialog) {
-  openCertBtn.addEventListener("click", () => {
-    certFeedback.textContent = "";
-    certForm.reset();
-    certDialog.showModal();
-  });
-}
-
-if (closeCertBtn) closeCertBtn.addEventListener("click", closeCertDialog);
-if (cancelCertBtn) cancelCertBtn.addEventListener("click", closeCertDialog);
-
-if (certDialog) {
-  certDialog.addEventListener("click", (event) => {
-    const rect = certDialog.getBoundingClientRect();
-    const clickedOutside =
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom;
-    if (clickedOutside) {
-      closeCertDialog();
-    }
-  });
-}
-
-if (certForm) {
-  certForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(certForm);
-
-    const certTitle = String(formData.get("certTitle") || "").trim();
-    const issuer = String(formData.get("issuer") || "").trim();
-    const trophyStyle = String(formData.get("trophyStyle") || "gold").trim();
-    const driveUrl = String(formData.get("driveUrl") || "").trim();
-
-    if (!certTitle || !issuer || !driveUrl) {
-      certFeedback.textContent = "Preencha o nome do certificado, o emissor e o link do Google Drive.";
-      return;
-    }
-
-    if (!/^https?:\/\//i.test(driveUrl)) {
-      certFeedback.textContent = "O link do Google Drive deve começar com http:// ou https://.";
-      return;
-    }
-
-    const newCert = {
-      id: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `cert-${Date.now()}`,
-      title: certTitle,
-      issuer,
-      trophyStyle,
-      driveUrl
-    };
-
-    const updatedCerts = [newCert, ...getCertificates()];
-    saveCertificates(updatedCerts);
-    renderTrophyCabinet();
-    closeCertDialog();
-  });
-}
-
-if (trophyCabinet) {
-  trophyCabinet.addEventListener("click", (event) => {
-    const delBtn = event.target.closest("[data-delete-cert]");
-    if (!delBtn) return;
-    const certId = delBtn.getAttribute("data-delete-cert");
-    const filtered = getCertificates().filter((item) => item.id !== certId);
-    saveCertificates(filtered);
-    renderTrophyCabinet();
-  });
+  renderShelfList(fallbackCertificates);
 }
 
 // =========================================================
@@ -897,6 +837,6 @@ document.getElementById("linkedinLink").href = profileLinks.linkedin;
 document.getElementById("githubLink").href = profileLinks.github;
 document.getElementById("emailLink").href = `mailto:${profileLinks.email}`;
 
-renderTrophyCabinet();
+initTrophyCabinet();
 renderProjects();
 updateScrollUI();
