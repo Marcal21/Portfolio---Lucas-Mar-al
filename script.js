@@ -19,9 +19,9 @@ const driveConfig = {
 
 // Links e contatos profissionais
 const profileLinks = {
-  whatsapp: "5511999999999",
+  whatsapp: "", // Ex.: "5511999999999" (com DDI 55 e DDD, sem espaços ou traços)
   whatsappMessage: "Olá Lucas, vi seu portfólio de Redes e Infraestrutura de TI e gostaria de conversar.",
-  linkedin: "https://www.linkedin.com/",
+  linkedin: "", // Cole aqui a URL completa do seu perfil no LinkedIn (ex.: "https://www.linkedin.com/in/seu-usuario/")
   github: "https://github.com/Marcal21",
   email: "lucas.marcal@outlook.com.br"
 };
@@ -29,17 +29,10 @@ const profileLinks = {
 // Lista de backup exibida caso a pasta esteja vazia ou ainda sem permissões públicas
 const fallbackCertificates = [
   {
-    id: "cert-nerdio-ncf100",
-    title: "Nerdio Cloud Fundamentals (NCF-100)",
-    issuer: "Nerdio · Cloud & AVD",
+    id: "cert-planejamento-estrategico",
+    title: "Planejamento Estratégico",
+    issuer: "Sebrae · UNIFESO",
     trophyStyle: "gold",
-    driveUrl: driveConfig.folderUrl
-  },
-  {
-    id: "cert-ms-identity",
-    title: "Microsoft Identity Services",
-    issuer: "Identidade & Acesso",
-    trophyStyle: "silver",
     driveUrl: driveConfig.folderUrl
   }
 ];
