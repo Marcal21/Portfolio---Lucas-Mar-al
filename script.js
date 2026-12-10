@@ -1,25 +1,50 @@
 /* =========================================================
-   PORTFÓLIO — LUCAS MARÇAL
-   Interatividade, suporte a Imagens e Vídeos (Upload + URL),
-   IndexedDB + localStorage, animações e navegação
+   PORTFÓLIO — LUCAS MARÇAL (@Marcal21)
+   Interatividade, Projetos (Imagem + Vídeo), Estante de Troféus
+   de Certificados com links do Google Drive e animações
    ========================================================= */
 
-const STORAGE_KEY = "lucas-marcal-infra-portfolio-v2";
+const STORAGE_KEY = "lucas-marcal-infra-portfolio-v3";
+const CERTS_STORAGE_KEY = "lucas-marcal-trophy-certs-v1";
 const IDB_NAME = "lucas-marcal-portfolio-media-db";
 const IDB_STORE = "mediaFiles";
 
-// Atualize estes links com seus dados reais antes de publicar no GitHub Pages.
-// Para o WhatsApp, informe DDI + DDD + número (ex.: "5511999999999").
+// Links e contatos profissionais atualizados
 const profileLinks = {
-  whatsapp: "5511965415546",
+  whatsapp: "5511999999999",
   whatsappMessage: "Olá Lucas, vi seu portfólio de Redes e Infraestrutura de TI e gostaria de conversar.",
   linkedin: "https://www.linkedin.com/",
   github: "https://github.com/Marcal21",
-  email: "marcal.lucas21@gmail.com"
+  email: "lucas.marcal@outlook.com.br"
 };
 
-// Projetos e laboratórios iniciais.
-// Você pode usar tanto mediaType: "image" quanto mediaType: "video" (arquivo .mp4/.webm na raiz ou link YouTube/Vimeo).
+// Certificados na estante de troféus:
+// Substitua driveUrl pelo link de compartilhamento de cada credencial no Google Drive.
+const initialCertificates = [
+  {
+    id: "cert-nerdio-ncf100",
+    title: "Nerdio Cloud Fundamentals (NCF-100)",
+    issuer: "Nerdio · Cloud & AVD",
+    trophyStyle: "gold",
+    driveUrl: "https://drive.google.com/"
+  },
+  {
+    id: "cert-ms-identity",
+    title: "Microsoft Identity Services",
+    issuer: "Identidade & Acesso",
+    trophyStyle: "silver",
+    driveUrl: "https://drive.google.com/"
+  },
+  {
+    id: "cert-add-more-drive",
+    title: "Credencial no Google Drive",
+    issuer: "Adicione seu link aqui",
+    trophyStyle: "obsidian",
+    driveUrl: "https://drive.google.com/"
+  }
+];
+
+// Projetos e laboratórios iniciais
 const initialProjects = [
   {
     id: "lab-monitoramento-rede",
@@ -27,7 +52,7 @@ const initialProjects = [
     category: "Laboratório de Estudo",
     description: "Ambiente de laboratório voltado ao estudo de verificação de disponibilidade, coleta de métricas de hosts e equipamentos de rede e análise de alertas.",
     tech: ["Zabbix", "WhatsUp Gold", "Monitoramento", "Diagnóstico de Rede"],
-    link: "",
+    link: "https://github.com/Marcal21",
     mediaType: "image",
     mediaUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
     hasLocalFile: false
@@ -38,7 +63,7 @@ const initialProjects = [
     category: "Laboratório de Estudo",
     description: "Cenário prático para testar estrutura de domínio, políticas, autenticação, serviços de rede e conceitos de desktop virtualizado em ambiente de estudos.",
     tech: ["Windows Server", "Active Directory", "VDI", "VPN"],
-    link: "",
+    link: "https://github.com/Marcal21",
     mediaType: "image",
     mediaUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
     hasLocalFile: false
@@ -49,7 +74,7 @@ const initialProjects = [
     category: "Projeto em Desenvolvimento",
     description: "Compilação de fluxos, notas técnicas e testes comparativos sobre implantação e gerenciamento de dispositivos integrados ao Microsoft 365.",
     tech: ["Microsoft Intune", "Windows Autopilot", "SCCM", "Microsoft 365"],
-    link: "",
+    link: "https://github.com/Marcal21",
     mediaType: "image",
     mediaUrl: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
     hasLocalFile: false
@@ -61,6 +86,11 @@ const emptyState = document.getElementById("emptyState");
 const dialog = document.getElementById("projectDialog");
 const form = document.getElementById("projectForm");
 const feedback = document.getElementById("formFeedback");
+
+const trophyCabinet = document.getElementById("trophyCabinet");
+const certDialog = document.getElementById("certDialog");
+const certForm = document.getElementById("certForm");
+const certFeedback = document.getElementById("certFormFeedback");
 
 const mediaFileInput = document.getElementById("mediaFileInput");
 const mediaUrlInput = document.getElementById("mediaUrlInput");
@@ -138,7 +168,7 @@ async function deleteLocalMediaBlob(id) {
 }
 
 // =========================================================
-// Utilitários de sanitização e conversão de links de vídeo
+// Utilitários de sanitização, links e formatação
 // =========================================================
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -214,7 +244,205 @@ function createCoverFallback(label = "NET // LAB") {
 }
 
 // =========================================================
-// Renderização dos cards (Imagem ou Vídeo)
+// Estante de Troféus de Certificações (Google Drive)
+// =========================================================
+function getCertificates() {
+  try {
+    const saved = localStorage.getItem(CERTS_STORAGE_KEY);
+    if (saved === null) {
+      return initialCertificates;
+    }
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : initialCertificates;
+  } catch (error) {
+    console.error("Erro ao ler certificados:", error);
+    return initialCertificates;
+  }
+}
+
+function saveCertificates(certs) {
+  localStorage.setItem(CERTS_STORAGE_KEY, JSON.stringify(certs));
+}
+
+function createTrophySVG(style = "gold", uniqueId = "t1") {
+  const palette = style === "silver"
+    ? { mainStart: "#e2e8f0", mainMid: "#94a3b8", mainEnd: "#475569", accent: "#38bdf8" }
+    : style === "obsidian"
+      ? { mainStart: "#334155", mainMid: "#1e293b", mainEnd: "#0f172a", accent: "#22d3ee" }
+      : { mainStart: "#fde68a", mainMid: "#f59e0b", mainEnd: "#b45309", accent: "#67e8f9" };
+
+  const gradId = `trophyGrad-${uniqueId}`;
+
+  return `
+    <svg class="trophy-svg" viewBox="0 0 96 104" aria-hidden="true">
+      <defs>
+        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${palette.mainStart}" />
+          <stop offset="52%" stop-color="${palette.mainMid}" />
+          <stop offset="100%" stop-color="${palette.mainEnd}" />
+        </linearGradient>
+      </defs>
+      <!-- Alças -->
+      <path d="M26 24 H15 C12 24 11 46 28 50" fill="none" stroke="${palette.mainMid}" stroke-width="5" stroke-linecap="round" />
+      <path d="M70 24 H81 C84 24 85 46 68 50" fill="none" stroke="${palette.mainMid}" stroke-width="5" stroke-linecap="round" />
+      <!-- Bojo do troféu -->
+      <path d="M26 16 H70 C70 42 58 56 48 60 C38 56 26 42 26 16 Z" fill="url(#${gradId})" stroke="${palette.accent}" stroke-width="1.2" />
+      <!-- Estrela central -->
+      <polygon points="48,23 51.4,30.2 59.2,31.2 53.5,36.6 54.9,44.4 48,40.6 41.1,44.4 42.5,36.6 36.8,31.2 44.6,30.2" fill="#070e1a" opacity="0.72" />
+      <!-- Haste -->
+      <rect x="43" y="60" width="10" height="16" rx="2" fill="url(#${gradId})" />
+      <ellipse cx="48" cy="76" rx="15" ry="4" fill="${palette.mainEnd}" />
+      <!-- Base -->
+      <rect x="26" y="80" width="44" height="16" rx="4" fill="#091221" stroke="${palette.accent}" stroke-width="1.4" />
+      <rect x="34" y="85" width="28" height="6" rx="2" fill="${palette.accent}" opacity="0.75" />
+    </svg>
+  `;
+}
+
+function renderTrophyCabinet() {
+  if (!trophyCabinet) return;
+  const certs = getCertificates();
+  trophyCabinet.innerHTML = "";
+
+  if (certs.length === 0) {
+    trophyCabinet.innerHTML = `
+      <div class="empty-state">
+        <div aria-hidden="true">🏆</div>
+        <h3>Sua estante de certificações está vazia.</h3>
+        <p>Clique em “Adicionar troféu / link Drive” para inserir seu primeiro certificado.</p>
+      </div>
+    `;
+    return;
+  }
+
+  // Agrupa os troféus em nichos de 3 por prateleira, como na estante do anexo
+  const perShelf = 3;
+  for (let i = 0; i < certs.length; i += perShelf) {
+    const chunk = certs.slice(i, i + perShelf);
+    const shelf = document.createElement("div");
+    shelf.className = "cabinet-shelf";
+
+    const spotlights = document.createElement("div");
+    spotlights.className = "shelf-spotlights";
+    spotlights.setAttribute("aria-hidden", "true");
+    spotlights.innerHTML = "<i></i><i></i><i></i>";
+
+    const row = document.createElement("div");
+    row.className = "shelf-row";
+
+    chunk.forEach((cert, idx) => {
+      const safeHref = cert.driveUrl && /^https?:\/\//i.test(cert.driveUrl.trim())
+        ? escapeHTML(cert.driveUrl.trim())
+        : "https://drive.google.com/";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "trophy-card";
+
+      wrapper.innerHTML = `
+        <button class="trophy-delete" type="button" data-delete-cert="${escapeHTML(cert.id)}" aria-label="Remover troféu ${escapeHTML(cert.title)}">
+          ×
+        </button>
+        <a href="${safeHref}" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado ${escapeHTML(cert.title)} no Google Drive">
+          ${createTrophySVG(cert.trophyStyle || "gold", `${cert.id}-${idx}`)}
+          <h3 class="trophy-title">${escapeHTML(cert.title)}</h3>
+          <span class="trophy-issuer">${escapeHTML(cert.issuer || "Credencial Digital")}</span>
+          <span class="trophy-link-cta">Abrir no Drive <span aria-hidden="true">↗</span></span>
+        </a>
+      `;
+
+      row.appendChild(wrapper);
+    });
+
+    shelf.appendChild(spotlights);
+    shelf.appendChild(row);
+    trophyCabinet.appendChild(shelf);
+  }
+}
+
+// Modal de troféus de certificações
+const openCertBtn = document.getElementById("openCertForm");
+const closeCertBtn = document.getElementById("closeCertForm");
+const cancelCertBtn = document.getElementById("cancelCertForm");
+
+function closeCertDialog() {
+  if (certDialog && certDialog.open) {
+    certDialog.close();
+  }
+}
+
+if (openCertBtn && certDialog) {
+  openCertBtn.addEventListener("click", () => {
+    certFeedback.textContent = "";
+    certForm.reset();
+    certDialog.showModal();
+  });
+}
+
+if (closeCertBtn) closeCertBtn.addEventListener("click", closeCertDialog);
+if (cancelCertBtn) cancelCertBtn.addEventListener("click", closeCertDialog);
+
+if (certDialog) {
+  certDialog.addEventListener("click", (event) => {
+    const rect = certDialog.getBoundingClientRect();
+    const clickedOutside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    if (clickedOutside) {
+      closeCertDialog();
+    }
+  });
+}
+
+if (certForm) {
+  certForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(certForm);
+
+    const certTitle = String(formData.get("certTitle") || "").trim();
+    const issuer = String(formData.get("issuer") || "").trim();
+    const trophyStyle = String(formData.get("trophyStyle") || "gold").trim();
+    const driveUrl = String(formData.get("driveUrl") || "").trim();
+
+    if (!certTitle || !issuer || !driveUrl) {
+      certFeedback.textContent = "Preencha o nome do certificado, o emissor e o link do Google Drive.";
+      return;
+    }
+
+    if (!/^https?:\/\//i.test(driveUrl)) {
+      certFeedback.textContent = "O link do Google Drive deve começar com http:// ou https://.";
+      return;
+    }
+
+    const newCert = {
+      id: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `cert-${Date.now()}`,
+      title: certTitle,
+      issuer,
+      trophyStyle,
+      driveUrl
+    };
+
+    const updatedCerts = [newCert, ...getCertificates()];
+    saveCertificates(updatedCerts);
+    renderTrophyCabinet();
+    closeCertDialog();
+  });
+}
+
+if (trophyCabinet) {
+  trophyCabinet.addEventListener("click", (event) => {
+    const delBtn = event.target.closest("[data-delete-cert]");
+    if (!delBtn) return;
+    const certId = delBtn.getAttribute("data-delete-cert");
+    const filtered = getCertificates().filter((item) => item.id !== certId);
+    saveCertificates(filtered);
+    renderTrophyCabinet();
+  });
+}
+
+// =========================================================
+// Renderização dos cards de Projetos (Imagem ou Vídeo)
 // =========================================================
 async function renderProjects() {
   revokeAllObjectUrls();
@@ -324,7 +552,7 @@ async function renderProjects() {
 }
 
 // =========================================================
-// Modal: alternância Imagem / Vídeo e pré-visualização
+// Modal de Projetos: alternância Imagem / Vídeo e pré-visualização
 // =========================================================
 function getSelectedMediaType() {
   const checked = form.querySelector('input[name="mediaType"]:checked');
@@ -669,5 +897,6 @@ document.getElementById("linkedinLink").href = profileLinks.linkedin;
 document.getElementById("githubLink").href = profileLinks.github;
 document.getElementById("emailLink").href = `mailto:${profileLinks.email}`;
 
+renderTrophyCabinet();
 renderProjects();
 updateScrollUI();
