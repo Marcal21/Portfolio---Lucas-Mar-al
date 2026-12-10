@@ -404,21 +404,17 @@
             <span class="section-kicker">05 / ESTANTE DE CERTIFICAÇÕES</span>
             <h2>Certificados e credenciais em nuvem<span class="accent">.</span></h2>
           </div>
-          <button class="button button-secondary" id="openCertForm" type="button">
-            <span aria-hidden="true">＋</span> Adicionar troféu / link Drive
-          </button>
+          <span class="sync-status" id="driveSyncStatus">
+            <i aria-hidden="true"></i>
+            <span>Sincronizado com Google Drive</span>
+          </span>
         </div>
 
         <p class="section-intro project-intro">
-          Clique em qualquer <strong>troféu</strong> na estante para abrir o certificado correspondente armazenado no seu <strong>Google Drive</strong>.
+          Clique diretamente sobre qualquer <strong>troféu</strong> da estante para abrir o certificado original armazenado na nuvem.
         </p>
 
         <div class="trophy-cabinet" id="trophyCabinet" role="region" aria-label="Estante de troféus de certificações"></div>
-
-        <p class="storage-warning">
-          <span aria-hidden="true">ⓘ</span>
-          Para publicar os links do Google Drive permanentemente para todos os visitantes, edite o array <code>initialCertificates</code> no arquivo <code>script.js</code> ou use o botão acima para testar e salvar novos troféus neste navegador.
-        </p>
       </div>
     </section>
 
@@ -583,52 +579,6 @@
       </div>
 
       <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-    </form>
-  </dialog>
-
-  <!-- Modal para adicionar troféu de certificação com link do Google Drive -->
-  <dialog class="project-dialog" id="certDialog" aria-labelledby="certDialogTitle">
-    <form id="certForm" method="dialog">
-      <div class="dialog-header">
-        <div>
-          <span class="section-kicker">ESTANTE DE CERTIFICAÇÕES</span>
-          <h2 id="certDialogTitle">Adicionar troféu e credencial</h2>
-        </div>
-        <button type="button" class="close-dialog" id="closeCertForm" aria-label="Fechar janela">×</button>
-      </div>
-
-      <label>
-        Nome do certificado ou curso
-        <input name="certTitle" type="text" required maxlength="85" placeholder="Ex.: Nerdio Cloud Fundamentals (NCF-100)">
-      </label>
-
-      <div class="form-row">
-        <label>
-          Instituição / Emissor
-          <input name="issuer" type="text" required maxlength="60" placeholder="Ex.: Nerdio / Microsoft">
-        </label>
-
-        <label>
-          Acabamento do troféu
-          <select name="trophyStyle">
-            <option value="gold">Ouro &amp; Ciano (Destaque)</option>
-            <option value="silver">Prata &amp; Azul Elétrico</option>
-            <option value="obsidian">Grafite &amp; Ciano</option>
-          </select>
-        </label>
-      </div>
-
-      <label>
-        Link da credencial no Google Drive
-        <input name="driveUrl" type="url" required placeholder="https://drive.google.com/file/d/.../view">
-      </label>
-
-      <div class="dialog-actions">
-        <button type="button" class="button button-secondary" id="cancelCertForm">Cancelar</button>
-        <button type="submit" class="button button-primary">Adicionar à estante</button>
-      </div>
-
-      <p class="form-feedback" id="certFormFeedback" role="status" aria-live="polite"></p>
     </form>
   </dialog>
 
