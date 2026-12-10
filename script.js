@@ -1,7 +1,7 @@
 /* =========================================================
    PORTFÓLIO — LUCAS MARÇAL (@Marcal21)
    Sincronização automática da pasta do Google Drive na Estante
-   de Troféus + Projetos (Imagem e Vídeo)
+   de Troféus + Projetos (Imagem e Vídeo) + Formação
    ========================================================= */
 
 const STORAGE_KEY = "lucas-marcal-infra-portfolio-v3";
@@ -25,6 +25,19 @@ const profileLinks = {
   github: "https://github.com/Marcal21",
   email: "lucas.marcal@outlook.com.br"
 };
+
+// Formações acadêmicas: cada item (graduação, pós-graduação etc.) renderiza o logoUrl da faculdade correspondente.
+const initialEducation = [
+  {
+    id: "grad-redes-fatec-osasco",
+    status: "GRADUAÇÃO EM ANDAMENTO",
+    course: "Redes de Computadores",
+    institution: "Faculdade de Tecnologia de Osasco — Fatec Osasco (Prefeito Hirant Sanazar)",
+    detail: "Foco acadêmico em arquitetura de redes, conectividade, serviços de rede e infraestrutura de TI",
+    logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU5zdw_wctc8eG6FRz8TTlnvRmoOyVRmc8m_AFLpL-Lw&s=10",
+    logoFallbackText: "FATEC"
+  }
+];
 
 // Lista de backup exibida caso a pasta esteja vazia ou ainda sem permissões públicas
 const fallbackCertificates = [
@@ -76,6 +89,7 @@ const initialProjects = [
 
 const projectGrid = document.getElementById("projectGrid");
 const emptyState = document.getElementById("emptyState");
+const educationList = document.getElementById("educationList");
 const dialog = document.getElementById("projectDialog");
 const form = document.getElementById("projectForm");
 const feedback = document.getElementById("formFeedback");
@@ -232,6 +246,53 @@ function createCoverFallback(label = "NET // LAB") {
   span.setAttribute("aria-hidden", "true");
   span.textContent = label;
   return span;
+}
+
+// =========================================================
+// Formação Acadêmica com Logotipo da Instituição
+// =========================================================
+function renderEducationList(items = initialEducation) {
+  if (!educationList) return;
+  educationList.innerHTML = "";
+
+  items.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "education-card glass-card";
+
+    const logoBox = document.createElement("div");
+    const fallbackLabel = escapeHTML(item.logoFallbackText || "INST");
+    const hasLogoUrl = item.logoUrl && isSafeHttpOrRelativeUrl(item.logoUrl);
+
+    if (hasLogoUrl) {
+      logoBox.className = "education-logo-box";
+      const img = document.createElement("img");
+      img.src = item.logoUrl.trim();
+      img.alt = `Logotipo da instituição ${item.institution}`;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        logoBox.classList.add("is-fallback");
+        logoBox.innerHTML = `<span class="education-logo-fallback">${fallbackLabel}</span>`;
+      });
+      logoBox.appendChild(img);
+    } else {
+      logoBox.className = "education-logo-box is-fallback";
+      logoBox.setAttribute("aria-hidden", "true");
+      logoBox.innerHTML = `<span class="education-logo-fallback">${fallbackLabel}</span>`;
+    }
+
+    const body = document.createElement("div");
+    body.className = "education-body";
+    body.innerHTML = `
+      <span class="education-status">${escapeHTML(item.status || "FORMAÇÃO")}</span>
+      <h3>${escapeHTML(item.course)}</h3>
+      <p>${escapeHTML(item.institution)}</p>
+      ${item.detail ? `<span class="education-detail">${escapeHTML(item.detail)}</span>` : ""}
+    `;
+
+    card.appendChild(logoBox);
+    card.appendChild(body);
+    educationList.appendChild(card);
+  });
 }
 
 // =========================================================
@@ -830,6 +891,7 @@ document.getElementById("linkedinLink").href = profileLinks.linkedin;
 document.getElementById("githubLink").href = profileLinks.github;
 document.getElementById("emailLink").href = `mailto:${profileLinks.email}`;
 
+renderEducationList(initialEducation);
 initTrophyCabinet();
 renderProjects();
 updateScrollUI();
